@@ -1,0 +1,29 @@
+{
+  "name": "KaliClaw: Kali Linux + Ollama + KaliGPT + OpenClaw + VNC",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-vscode.cpptools",
+        "ms-azuretools.vscode-docker",
+        "ms-vscode-remote.remote-containers"
+      ]
+    }
+  },
+  "forwardPorts": [5901, 6080, 11434],
+  "portsAttributes": {
+    "6080": {
+      "label": "noVNC Desktop",
+      "onAutoForward": "openBrowser"
+    },
+    "11434": {
+      "label": "Ollama API",
+      "onAutoForward": "ignore"
+    }
+  },
+  "postCreateCommand": "sudo ollama serve & sleep 5 && ollama run llama3",
+  "remoteUser": "kaliuser"
+}
