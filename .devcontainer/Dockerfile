@@ -56,3 +56,12 @@ COPY scripts/start_vnc.sh /usr/local/bin/start_vnc.sh
 RUN sudo chmod +x /usr/local/bin/start_vnc.sh
 
 CMD ["/usr/local/bin/start_vnc.sh"]
+
+# Install additional offensive tools
+RUN sudo apt-get install -y \
+    sqlmap \
+    john \
+    hydra \
+    wireshark \
+    burpsuite \
+    && apt-get clean
