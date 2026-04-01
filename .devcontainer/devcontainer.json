@@ -25,5 +25,9 @@
     }
   },
   "postCreateCommand": "sudo ollama serve & sleep 5 && ollama run llama3",
-  "remoteUser": "kaliuser"
+  "remoteUser": "kaliuser",
+  "features": {
+    "ghcr.io/kvokka/features/aicommit2:1": {},
+    "ghcr.io/prulloac/devcontainer-features/ollama:1": {}
+  }
 }
